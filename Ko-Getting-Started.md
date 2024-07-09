@@ -21,8 +21,6 @@
 
 # 1. 타입 만들기
 
-먼저 Locale json의 타입을 만들겠습니다.
-
 `@/locales/type.ts`
 
 ```ts
