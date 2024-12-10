@@ -26,10 +26,12 @@
 ```ts
 import { MergeLocales } from "@p-sw/next-locale";
 
-export type Locale = MergeLocales<
-  Awaited<typeof import('./json/en.json')>,
-  Awaited<typeof import('./json/ko.json')>
->;
+declare module '@p-sw/next-locale' {
+  type Locale = MergeLocales<
+    Awaited<typeof import('./json/en.json')>,
+    Awaited<typeof import('./json/ko.json')>
+  >;
+}
 ```
 
 각 언어의 json 파일은 같은 구조 / 키를 가지고 있어야 합니다.
@@ -43,9 +45,8 @@ export type Locale = MergeLocales<
 "use client"
 
 import { createLocaleContext } from "@p-sw/next-locale";
-import type { Locale } from "./type";
 
-export const [useLocale, LocaleContext] = createLocaleContext<Locale>()
+export const [useLocale, LocaleContext] = createLocaleContext()
 ```
 
 명심해야 할 점은 `createLocaleContext`가 내부적으로 `React.createContext`를 호출하기 때문에, `createLocaleContext` 함수가 쓰이는 파일은 무조건 "use client"가 명시되어 있어야 합니다.
