@@ -27,10 +27,10 @@
 import { MergeLocales } from "@p-sw/next-locale";
 
 declare module '@p-sw/next-locale' {
-  type Locale = MergeLocales<
+  interface Locale extends MergeLocales<
     Awaited<typeof import('./json/en.json')>,
     Awaited<typeof import('./json/ko.json')>
-  >;
+  > {};
 }
 ```
 
